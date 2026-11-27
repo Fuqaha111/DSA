@@ -1,12 +1,15 @@
 class Solution:
     def replaceElements(self, arr: list[int]) -> list[int]:
         
-        for i in range (len(arr) - 1):
-            
-            maximum = arr[i + 1]
-            for index in range(i + 1, len(arr)):
-                maximum = max(maximum, arr[index])
-            arr[i] = maximum
-        arr[len(arr) - 1] = -1
-    
+        maxRight = -1 
+        for i in range (len(arr) -1, -1, -1):
+            newMax = max(maxRight, arr[i])
+            arr[i] = maxRight
+            maxRight = newMax
+
         return arr
+            
+            
+
+            
+            
